@@ -4,8 +4,8 @@ import { defineConfig } from 'vitest/config'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Relative base: the same build serves at /earloves/ on github.io
-  // and at the root once the custom domain (earloves.mimstudiospro.com) is live.
+  // Relative base: the same build serves at /photo/ on github.io
+  // and at the root on the custom domain (photo.mimstudiospro.com).
   base: './',
   plugins: [react(), tailwindcss()],
   test: {
