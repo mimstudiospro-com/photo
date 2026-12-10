@@ -282,6 +282,77 @@ export default function App() {
             </div>
           </div>
         </section>
+        {/* Privacy */}
+        <section id="privacy" className="border-t border-neutral-800">
+          <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
+            <p className="text-xs font-medium uppercase tracking-[0.3em] text-neutral-500">
+              Privacy
+            </p>
+            <div className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed text-neutral-400">
+              <p>
+                This is a photography portfolio by mimstudiospro. There are no accounts, no
+                sign-in, and nothing to buy on this site, so it does not ask you for personal
+                information.
+              </p>
+              <p>
+                The companies that host and deliver the site may process technical data, such
+                as IP addresses and request logs, to serve the pages and keep them secure. If
+                you follow a link to mimstudiospro.com — for the Fine Art store or to book a
+                consultation — that site&apos;s own privacy terms apply there.
+              </p>
+              <p>
+                Questions? Email{" "}
+                <a
+                  href="mailto:hello@mimstudiospro.com"
+                  className="text-white underline underline-offset-4"
+                >
+                  hello@mimstudiospro.com
+                </a>
+                .
+              </p>
+              <p className="text-sm text-neutral-500">Last updated December 10, 2026.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Terms */}
+        <section id="terms" className="border-t border-neutral-800">
+          <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
+            <p className="text-xs font-medium uppercase tracking-[0.3em] text-neutral-500">
+              Terms
+            </p>
+            <div className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed text-neutral-400">
+              <p>
+                The photographs and writing on this portfolio belong to mimstudiospro or their
+                respective owners. Viewing the work here does not grant a licence to copy,
+                download for reuse, sell, or republish it; prints, downloads, and licences are
+                arranged through the Fine Art store or by contacting the studio.
+              </p>
+              <p>
+                You may link to this page. Do not use the site unlawfully or interfere with
+                its operation. Sections marked &ldquo;coming soon&rdquo; are placeholders, not
+                claims about education, writing, or speaking history.
+              </p>
+              <p>
+                The portfolio is provided as-is, without warranties. To the extent allowed by
+                law, mimstudiospro is not liable for losses arising from use of the site or
+                from it being unavailable. These terms may be updated; the date below will
+                change when they are.
+              </p>
+              <p>
+                Questions? Email{" "}
+                <a
+                  href="mailto:hello@mimstudiospro.com"
+                  className="text-white underline underline-offset-4"
+                >
+                  hello@mimstudiospro.com
+                </a>
+                .
+              </p>
+              <p className="text-sm text-neutral-500">Last updated December 10, 2026.</p>
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
@@ -294,15 +365,15 @@ export default function App() {
               — Photography from around the world.
             </span>
           </p>
-          <p className="text-xs text-neutral-400">
-            A mimstudiospro studio ·{" "}
-            <a
-              href={MAIN_SITE_URL}
-              className="text-white underline underline-offset-4"
-            >
-              mimstudiospro.com
+          <nav className="flex items-center gap-4 text-sm text-neutral-400">
+            <a href="#privacy" className="hover:text-white">
+              Privacy
             </a>
-          </p>
+            <a href="#terms" className="hover:text-white">
+              Terms
+            </a>
+            <span>© {new Date().getFullYear()} mimstudiospro</span>
+          </nav>
         </div>
       </footer>
     </div>
