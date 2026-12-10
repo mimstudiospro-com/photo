@@ -68,7 +68,7 @@ export default function App() {
         {/* Right-edge vertical nav, like the reference page. */}
         <nav
           aria-label="Photography sections"
-          className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-4 lg:flex"
+          className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-4 min-[1400px]:flex"
         >
           {NAV.map((item) => (
             <a
@@ -225,7 +225,9 @@ export default function App() {
                       <img
                         src={photo.src}
                         alt={photo.alt}
-                        className="w-full"
+                        width={photo.width}
+                        height={photo.height}
+                        className="h-auto w-full"
                         loading="lazy"
                         decoding="async"
                       />
@@ -271,13 +273,13 @@ export default function App() {
             <div className="mt-10 flex flex-wrap gap-4">
               <a
                 href={CONTACT_URL}
-                className="bg-white px-6 py-3 text-sm uppercase tracking-[0.2em] text-black hover:opacity-90"
+                className="w-full border border-white bg-white px-6 py-3 text-center text-sm uppercase tracking-[0.2em] text-black hover:opacity-90 sm:w-auto"
               >
                 Book a consultation
               </a>
               <a
                 href={FINE_ART_URL}
-                className="inline-block border border-white px-6 py-3 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-white hover:text-black"
+                className="inline-block w-full border border-white px-6 py-3 text-center text-sm uppercase tracking-[0.2em] transition-colors hover:bg-white hover:text-black sm:w-auto"
               >
                 See Atomic Catastrophe
               </a>
@@ -361,8 +363,8 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-neutral-800 px-5 py-10 md:px-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+      <footer className="border-t border-neutral-800 py-10">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 md:px-8">
           <p className="text-sm text-white">
             <span className="font-semibold">Photography</span>
             <span className="text-neutral-400">

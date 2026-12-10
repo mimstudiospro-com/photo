@@ -196,7 +196,7 @@ export default function AccountControl() {
               <button
                 type="submit"
                 disabled={busy || googleBusy || !supabaseConfigured}
-                className="w-full bg-white px-4 py-2.5 text-sm font-medium uppercase tracking-[0.15em] text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="w-full border border-white bg-white px-4 py-2.5 text-sm font-medium uppercase tracking-[0.15em] text-black transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {busy ? "Hold on…" : "Sign in"}
               </button>
