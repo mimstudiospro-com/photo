@@ -1,5 +1,6 @@
 import { heroPlate, workPlates } from "./data/plates";
 import { photographyGroups } from "./data/photography";
+import AccountControl from "./components/AccountControl";
 
 /**
  * Photography — Hiram's photography portfolio, ported verbatim from the
@@ -55,9 +56,10 @@ export default function App() {
             <a href="#contact" className="hover:text-white">
               Contact
             </a>
-            <a href={MAIN_SITE_URL} className="hover:text-white">
+            <a href={MAIN_SITE_URL} className="hidden hover:text-white md:inline">
               mimstudiospro.com ↗
             </a>
+            <AccountControl />
           </nav>
         </div>
       </header>
@@ -290,9 +292,12 @@ export default function App() {
             </p>
             <div className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed text-neutral-400">
               <p>
-                This is a photography portfolio by mimstudiospro. There are no accounts, no
-                sign-in, and nothing to buy on this site, so it does not ask you for personal
-                information.
+                This is a photography portfolio by mimstudiospro. Viewing it needs no
+                account and there is nothing to buy on this site. Sign-in is optional:
+                if you sign in with Google or email, the authentication provider
+                (Supabase, using the main mimstudiospro.com account system) processes
+                your account details to keep you signed in; this site stores only the
+                session in your browser.
               </p>
               <p>
                 The companies that host and deliver the site may process technical data, such
