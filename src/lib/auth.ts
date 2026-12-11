@@ -22,20 +22,28 @@ export function useSession(): { user: User | null; loading: boolean } {
       return;
     }
     let cancelled = false;
+    // An auth event (sign-in/out, token refresh, expiry) is newer than
+    // the initial getSession snapshot: if one lands first, the stale
+    // snapshot must not resurrect a signed-out user.
+    let sawAuthEvent = false;
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      sawAuthEvent = true;
+      if (!cancelled) {
+        setUser(session?.user ?? null);
+        setLoading(false);
+      }
+    });
     supabase.auth
       .getSession()
       .then(({ data }) => {
-        if (!cancelled) setUser(data.session?.user ?? null);
+        if (!cancelled && !sawAuthEvent) setUser(data.session?.user ?? null);
       })
       .catch(() => {
-        if (!cancelled) setUser(null);
+        if (!cancelled && !sawAuthEvent) setUser(null);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!cancelled) setUser(session?.user ?? null);
-    });
     return () => {
       cancelled = true;
       listener.subscription.unsubscribe();
@@ -111,14 +119,26 @@ export function consumeOAuthReturn(): string | null {
   try {
     const hash = window.sessionStorage.getItem(OAUTH_RETURN_KEY);
     window.sessionStorage.removeItem(OAUTH_RETURN_KEY);
-    return hash;
+    // Only a plain section anchor is ever restored.
+    return hash && /^#[a-z][a-z0-9-]*$/i.test(hash) ? hash : null;
   } catch {
     return null;
   }
 }
 
-/** Sign out the current user. */
+/** Sign out the current user. Never throws: if the network call
+ * fails (offline, expired refresh token), fall back to clearing the
+ * local session so the UI cannot get stuck showing "signed in". */
 export async function signOut(): Promise<void> {
   if (!supabaseConfigured || !supabase) return;
-  await supabase.auth.signOut();
+  try {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+  } catch {
+    try {
+      await supabase.auth.signOut({ scope: "local" });
+    } catch {
+      // Nothing more we can do; the auth listener settles the UI.
+    }
+  }
 }

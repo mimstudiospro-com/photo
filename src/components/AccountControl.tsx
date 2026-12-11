@@ -92,6 +92,7 @@ export default function AccountControl() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (busy || googleBusy) return;
     setBusy(true);
     setError(null);
     try {
@@ -106,13 +107,17 @@ export default function AccountControl() {
   };
 
   const onGoogle = async () => {
+    if (busy || googleBusy) return;
     setGoogleBusy(true);
     setError(null);
     try {
-      // On success the browser leaves for Google; nothing runs after.
+      // On success the browser leaves for Google. If it resolves
+      // without navigating (blocked redirect), reset so the button
+      // is not stuck on "Opening Google…" forever.
       await signInWithGoogle();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Google sign-in failed — try again.");
+    } finally {
       setGoogleBusy(false);
     }
   };
