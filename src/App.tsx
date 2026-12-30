@@ -1,6 +1,7 @@
 import { heroPlate, workPlates } from "./data/plates";
 import { photographyGroups } from "./data/photography";
 import AccountControl from "./components/AccountControl";
+import Reveal from "./components/Reveal";
 
 /**
  * Photography — Hiram's photography portfolio, ported verbatim from the
@@ -83,6 +84,7 @@ export default function App() {
 
         {/* Hero */}
         <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-16 md:grid-cols-2 md:px-8 md:pt-24">
+          <Reveal className="flex flex-col justify-center">
           <div className="flex flex-col justify-center">
             <p className="text-xs font-medium uppercase tracking-[0.3em] text-neutral-400">
               Hiram — Photography
@@ -98,6 +100,8 @@ export default function App() {
               New work below
             </p>
           </div>
+          </Reveal>
+          <Reveal delayMs={90}>
           <figure>
             <img
               src={heroPlate.image}
@@ -112,10 +116,12 @@ export default function App() {
               {heroPlate.title} — Atomic Catastrophe
             </figcaption>
           </figure>
+          </Reveal>
         </section>
 
         {/* About */}
         <section id="about" className="border-t border-neutral-800">
+          <Reveal>
           <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
             <p className="text-xs font-medium uppercase tracking-[0.3em] text-neutral-500">
               About
@@ -129,6 +135,7 @@ export default function App() {
               coming soon — the full story, and the full portfolio, will live here.
             </p>
           </div>
+          </Reveal>
         </section>
 
         {/* Skills */}
@@ -155,10 +162,12 @@ export default function App() {
                   title: "More coming soon",
                   body: "The full list of skills and services will live here.",
                 },
-              ].map((skill) => (
+              ].map((skill, skillIndex) => (
                 <li key={skill.title} className="border-t border-neutral-800 pt-6">
-                  <h3 className="text-xl font-medium">{skill.title}</h3>
-                  <p className="mt-2 leading-relaxed text-neutral-400">{skill.body}</p>
+                  <Reveal delayMs={skillIndex * 60}>
+                    <h3 className="text-xl font-medium">{skill.title}</h3>
+                    <p className="mt-2 leading-relaxed text-neutral-400">{skill.body}</p>
+                  </Reveal>
                 </li>
               ))}
             </ul>
@@ -168,6 +177,7 @@ export default function App() {
         {/* Work */}
         <section id="work" className="border-t border-neutral-800">
           <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+            <Reveal>
             <p className="text-xs font-medium uppercase tracking-[0.3em] text-neutral-500">
               Work
             </p>
@@ -177,9 +187,11 @@ export default function App() {
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-400">
               For now, see Atomic Catastrophe — a complete collection of 59 original photographs.
             </p>
+            </Reveal>
             <div className="mt-12 grid gap-6 sm:grid-cols-3">
-              {workPlates.map((plate) => (
-                <figure key={plate.n}>
+              {workPlates.map((plate, plateIndex) => (
+                <Reveal key={plate.n} delayMs={plateIndex * 70}>
+                <figure>
                   <img
                     src={plate.image}
                     alt={plate.title}
@@ -192,6 +204,7 @@ export default function App() {
                     No. {plate.n} — {plate.title}
                   </figcaption>
                 </figure>
+                </Reveal>
               ))}
             </div>
             <div className="mt-10">
@@ -205,6 +218,7 @@ export default function App() {
 
             {/* New work — 49 photographs, in color on the dark page. No
                 captions: nothing is titled, dated, or attributed to anyone. */}
+            <Reveal>
             <div className="mt-20">
               <h3 className="text-2xl font-medium md:text-3xl">New work</h3>
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-400">
@@ -212,13 +226,16 @@ export default function App() {
                 taken.
               </p>
             </div>
+            </Reveal>
             {photographyGroups.map((group) => (
               <div key={group.id} className="mt-16">
-                <h3 className="text-xl font-medium">{group.title}</h3>
-                <p className="mt-2 text-neutral-400">
-                  {group.intro}{" "}
-                  <span className="text-neutral-500">{group.photos.length} photographs</span>
-                </p>
+                <Reveal>
+                  <h3 className="text-xl font-medium">{group.title}</h3>
+                  <p className="mt-2 text-neutral-400">
+                    {group.intro}{" "}
+                    <span className="text-neutral-500">{group.photos.length} photographs</span>
+                  </p>
+                </Reveal>
                 <div className="mt-8 columns-2 gap-6 md:columns-3">
                   {group.photos.map((photo, index) => (
                     <figure key={`${group.id}-${index}`} className="mb-6 break-inside-avoid">
@@ -246,6 +263,7 @@ export default function App() {
           { id: "speaking", title: "Speaking" },
         ].map((section) => (
           <section key={section.id} id={section.id} className="border-t border-neutral-800">
+            <Reveal>
             <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
               <p className="text-xs font-medium uppercase tracking-[0.3em] text-neutral-500">
                 {section.title}
@@ -254,11 +272,13 @@ export default function App() {
                 Coming soon.
               </p>
             </div>
+            </Reveal>
           </section>
         ))}
 
         {/* Contact — your own photo collection. */}
         <section id="contact" className="border-t border-neutral-800">
+          <Reveal>
           <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
             <p className="text-xs font-medium uppercase tracking-[0.3em] text-neutral-500">
               Contact
@@ -285,6 +305,7 @@ export default function App() {
               </a>
             </div>
           </div>
+          </Reveal>
         </section>
         {/* Privacy */}
         <section id="privacy" className="border-t border-neutral-800">
