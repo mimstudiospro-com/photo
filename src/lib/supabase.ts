@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { sharedAuthStorage } from "./sharedCookieStorage";
 
 /** Strip whitespace and one pair of surrounding quotes (a value copied
  * from a .env file with its quotes baked in broke a live site before). */
@@ -68,6 +69,13 @@ function createSupabase(): SupabaseClient | null {
         auth: {
           flowType: "pkce",
           detectSessionInUrl: true,
+          // Shared SSO: on production hosts the session lives in a
+          // Domain=.mimstudiospro.com cookie (see sharedCookieStorage),
+          // so signing in here, on the main site, or on any other
+          // participating subdomain signs you in everywhere — and one
+          // sign-out ends it everywhere. Localhost/preview keeps
+          // per-origin localStorage.
+          storage: sharedAuthStorage(),
           persistSession: true,
           autoRefreshToken: true,
         },
